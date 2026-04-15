@@ -2,16 +2,13 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class GroqService {
-
   // 🔒 Sebaiknya nanti pindahkan ke .env
-  static const String apiKey = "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";
+  static const String apiKey = "";
 
   static Future<String> sendMessage(String message) async {
-
     final url = Uri.parse("https://api.groq.com/openai/v1/chat/completions");
 
     try {
-
       final response = await http.post(
         url,
         headers: {
@@ -37,13 +34,10 @@ Jawab dengan singkat, jelas, dan bahasa Indonesia.
 
 Jika di luar topik:
 jawab: Maaf, saya hanya membantu pelayanan desa.
-"""
+""",
             },
-            {
-              "role": "user",
-              "content": message.trim()
-            }
-          ]
+            {"role": "user", "content": message.trim()},
+          ],
         }),
       );
 
@@ -52,32 +46,20 @@ jawab: Maaf, saya hanya membantu pelayanan desa.
       print("BODY: ${response.body}");
 
       if (response.statusCode == 200) {
-
         final data = jsonDecode(response.body);
 
-        if (data["choices"] != null &&
-            data["choices"].isNotEmpty) {
-
-          return data["choices"][0]["message"]["content"] ?? "Tidak ada jawaban.";
-
+        if (data["choices"] != null && data["choices"].isNotEmpty) {
+          return data["choices"][0]["message"]["content"] ??
+              "Tidak ada jawaban.";
         } else {
-
           return "AI tidak memberikan respon.";
-
         }
-
       } else {
-
         return "Server AI error (${response.statusCode})";
-
       }
-
     } catch (e) {
-
       print("ERROR: $e");
       return "Tidak dapat terhubung ke server AI.";
-
     }
-
   }
 }
